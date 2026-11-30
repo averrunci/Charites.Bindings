@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -9,8 +9,8 @@ namespace Charites.Windows.Mvc.Bindings;
 [Context("Value changed")]
 class BoundPropertySpec_ValueChangeHandling_ValueChanged : FixtureSteppable
 {
-    BoundProperty<string?> BoundProperty { get; set; } = default!;
-    ObservableProperty<string?> Property { get; set; } = default!;
+    BoundProperty<string?> BoundProperty { get; set; } = null!;
+    ObservableProperty<string?> Property { get; set; } = null!;
 
     string? OldPropertyValue { get; set; }
     string? NewPropertyValue { get; set; }

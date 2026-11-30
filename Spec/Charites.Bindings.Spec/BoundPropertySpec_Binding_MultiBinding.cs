@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022-2023 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -12,17 +12,17 @@ class BoundPropertySpec_Binding_MultiBinding() : FixtureSteppable
 {
     BoundProperty<string> Property { get; } = BoundProperty<string>.Of("Test1");
 
-    ObservableProperty<int> Property1 { get; set; } = default!;
-    ObservableProperty<int> Property2 { get; set; } = default!;
-    ObservableProperty<int> Property3 { get; set; } = default!;
+    ObservableProperty<int> Property1 { get; set; } = null!;
+    ObservableProperty<int> Property2 { get; set; } = null!;
+    ObservableProperty<int> Property3 { get; set; } = null!;
 
-    ObservableProperty<int> Property4 { get; set; } = default!;
-    ObservableProperty<string> Property5 { get; set; } = default!;
-    ObservableProperty<bool> Property6 { get; set; } = default!;
+    ObservableProperty<int> Property4 { get; set; } = null!;
+    ObservableProperty<string> Property5 { get; set; } = null!;
+    ObservableProperty<bool> Property6 { get; set; } = null!;
 
-    BoundProperty<int> BoundProperty1 { get; set; } = default!;
-    BoundProperty<int> BoundProperty2 { get; set; } = default!;
-    BoundProperty<int> BoundProperty3 { get; set; } = default!;
+    BoundProperty<int> BoundProperty1 { get; set; } = null!;
+    BoundProperty<int> BoundProperty2 { get; set; } = null!;
+    BoundProperty<int> BoundProperty3 { get; set; } = null!;
 
     [Example("When the property binds some properties and the value of the property is changed")]
     void Ex01()

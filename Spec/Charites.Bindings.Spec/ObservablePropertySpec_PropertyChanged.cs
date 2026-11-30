@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -9,7 +9,7 @@ namespace Charites.Windows.Mvc.Bindings;
 [Context("Property changed")]
 class ObservablePropertySpec_PropertyChanged : FixtureSteppable
 {
-    ObservableProperty<string?> Property { get; set; } = default!;
+    ObservableProperty<string?> Property { get; set; } = null!;
     bool PropertyChangedRaised { get; set; }
 
     void CreateObservablePropertyOf(string? value, bool successPropertyChangedRaisedAtAnyPropertyNames = false)

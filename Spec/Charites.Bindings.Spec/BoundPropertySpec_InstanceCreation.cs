@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -13,7 +13,7 @@ class BoundPropertySpec_InstanceCreation : FixtureSteppable
     ObservableProperty<int> Property2 { get; } = new(3);
     ObservableProperty<bool> Property3 { get; } = new(false);
 
-    BoundProperty<string> BoundProperty { get; set; } = default!;
+    BoundProperty<string> BoundProperty { get; set; } = null!;
 
     [Example("When an initial value is specified")]
     void Ex01() => Expect("the value of the bound property should be the specified value.", () => new BoundProperty<string>("Test").Value == "Test");

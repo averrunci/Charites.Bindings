@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -11,7 +11,7 @@ class ProgressScopeSpec : FixtureSteppable
 {
     ObservableProperty<bool> ProgressIndicator { get; } = false.ToObservableProperty();
 
-    ProgressScope Scope { get; set; } = default!;
+    ProgressScope Scope { get; set; } = null!;
 
     [Example("Begins/ends a scope")]
     void Ex01()
