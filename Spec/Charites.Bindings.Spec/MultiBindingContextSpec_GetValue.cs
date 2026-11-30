@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -11,13 +11,13 @@ namespace Charites.Windows.Mvc.Bindings;
 [Context("Get value")]
 class MultiBindingContextSpec_GetValue : FixtureSteppable
 {
-    MultiBindingContext Context { get; } = new(new[]
-    {
+    MultiBindingContext Context { get; } = new(
+    [
         ObservableProperty<string>.Of("Test1"),
         ObservableProperty<int>.Of(7),
         Substitute.For<INotifyPropertyChanged>(),
         ObservableProperty<bool>.Of(true)
-    });
+    ]);
 
     [Example("When the specified index is in range")]
     void Ex01() => Expect("the value at the specified index should be got", () => Context.GetValueAt<int>(1) == 7);

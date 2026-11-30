@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -47,8 +47,8 @@ public abstract class BindableProperty<T> : INotifyPropertyChanged, IDataErrorIn
     private PropertyChangedEventArgs? valueChangedEventArgs;
     private DataErrorsChangedEventArgs? dataErrorsChangedEventArgs;
 
-    private IEnumerable<string?> validationErrors = Enumerable.Empty<string?>();
-    private IEnumerable<ValidationAttribute> validations = Enumerable.Empty<ValidationAttribute>();
+    private IEnumerable<string?> validationErrors = [];
+    private IEnumerable<ValidationAttribute> validations = [];
 
     private string? assignedPropertyName;
     private string? displayName;
@@ -65,7 +65,7 @@ public abstract class BindableProperty<T> : INotifyPropertyChanged, IDataErrorIn
     /// <summary>
     /// Gets the binding sources.
     /// </summary>
-    protected List<BindingSourceContext> BindingSources { get; } = new();
+    protected List<BindingSourceContext> BindingSources { get; } = [];
 
     /// <summary>
     /// Gets the state of the validation for the property value.
@@ -147,7 +147,7 @@ public abstract class BindableProperty<T> : INotifyPropertyChanged, IDataErrorIn
     {
         PropertyValueValidate -= OnPropertyValueValidate;
         ClearValidationErrors();
-        validations = Enumerable.Empty<ValidationAttribute>();
+        validations = [];
         assignedPropertyName = null;
         displayName = null;
         cancelValueChangedIfInvalid = false;
@@ -390,7 +390,7 @@ public abstract class BindableProperty<T> : INotifyPropertyChanged, IDataErrorIn
     /// </summary>
     protected virtual void ClearValidationErrors()
     {
-        validationErrors = Enumerable.Empty<string?>();
+        validationErrors = [];
         OnErrorsChanged(EnsureDataErrorsChangedEventArgs());
         OnPropertyChanged(ChangedEventArgs.HasErrorsChangedEventArgs);
         OnPropertyChanged(ChangedEventArgs.ErrorChangedEventArgs);

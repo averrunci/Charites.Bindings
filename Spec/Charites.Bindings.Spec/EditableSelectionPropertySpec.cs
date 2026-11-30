@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -11,7 +11,7 @@ class EditableSelectionPropertySpec : FixtureSteppable
 {
     EditableSelectionProperty EditableSelection { get; }
 
-    string[] SelectionItems { get; } = { "Item1", "Item2", "Item3", "Item4", "Item5" };
+    string[] SelectionItems { get; } = ["Item1", "Item2", "Item3", "Item4", "Item5"];
     string InitialSelectedItem => "Item2";
     string SelectedItem { get; }
 

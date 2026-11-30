@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -20,7 +20,7 @@ public sealed class MultiBindingContext
     /// <param name="sources">The binding sources that need to be <see cref="BindableProperty{T}"/></param>
     public MultiBindingContext(IEnumerable<INotifyPropertyChanged> sources)
     {
-        bindingSources = new List<INotifyPropertyChanged>(sources);
+        bindingSources = [.. sources];
     }
 
     /// <summary>

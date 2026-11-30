@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -30,7 +30,7 @@ public class PropertyValueValidateEventArgs<T> : EventArgs
     /// Gets results of the validation.
     /// </summary>
     public IEnumerable<ValidationResult> Results => results.AsReadOnly();
-    private readonly List<ValidationResult> results = new();
+    private readonly List<ValidationResult> results = [];
 
     /// <summary>
     /// Initializes a new instance of the <see cref="PropertyValueValidateEventArgs{T}"/> class
