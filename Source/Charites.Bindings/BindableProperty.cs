@@ -551,7 +551,7 @@ public abstract class BindableProperty<T> : INotifyPropertyChanged, IDataErrorIn
 
 internal static class ChangedEventArgs
 {
-    public static readonly PropertyChangedEventArgs HasErrorsChangedEventArgs = new(nameof(BindableProperty<object?>.HasErrors));
-    public static readonly PropertyChangedEventArgs ErrorChangedEventArgs = new(nameof(BindableProperty<object?>.Error));
-    public static readonly PropertyChangedEventArgs ErrorsChangedEventArgs = new(nameof(BindableProperty<object?>.Errors));
+    public static readonly PropertyChangedEventArgs HasErrorsChangedEventArgs = new(nameof(BindableProperty<>.HasErrors));
+    public static readonly PropertyChangedEventArgs ErrorChangedEventArgs = new(nameof(BindableProperty<>.Error));
+    public static readonly PropertyChangedEventArgs ErrorsChangedEventArgs = new(nameof(BindableProperty<>.Errors));
 }
