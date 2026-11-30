@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Source/Charites.Bindings/Charites.Bindings.csproj" />
+  <Project Path="Spec/Charites.Bindings.Spec/Charites.Bindings.Spec.csproj" />
+</Solution>
