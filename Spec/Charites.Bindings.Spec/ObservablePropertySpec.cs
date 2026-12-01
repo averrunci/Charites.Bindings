@@ -13,6 +13,7 @@ namespace Charites.Windows.Mvc.Bindings;
     typeof(ObservablePropertySpec_Binding),
     typeof(ObservablePropertySpec_ValueChangeHandling),
     typeof(ObservablePropertySpec_Validation),
-    typeof(ObservablePropertySpec_DelayValueChange)
+    typeof(ObservablePropertySpec_DelayValueChange),
+    typeof(ObservablePropertySpec_Subscribe)
 )]
 class ObservablePropertySpec;

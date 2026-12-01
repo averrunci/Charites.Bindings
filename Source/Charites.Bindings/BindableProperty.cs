@@ -15,7 +15,7 @@ namespace Charites.Windows.Mvc.Bindings;
 /// Represents a base class of a property value that can bind another property value.
 /// </summary>
 /// <typeparam name="T">The type of the property value.</typeparam>
-public abstract class BindableProperty<T> : INotifyPropertyChanged, IDataErrorInfo, INotifyDataErrorInfo
+public abstract class BindableProperty<T> : INotifyPropertyChanged, IDataErrorInfo, INotifyDataErrorInfo, IObservable<T>
 {
     /// <summary>
     /// Occurs when a property value changes.
@@ -43,6 +43,8 @@ public abstract class BindableProperty<T> : INotifyPropertyChanged, IDataErrorIn
     public event EventHandler<DataErrorsChangedEventArgs>? ErrorsChanged;
 
     private readonly PropertyValueChangeTimer<T> valueChangedTimer;
+
+    private readonly List<IObserver<T>> observers = [];
 
     private PropertyChangedEventArgs? valueChangedEventArgs;
     private DataErrorsChangedEventArgs? dataErrorsChangedEventArgs;
@@ -339,6 +341,7 @@ public abstract class BindableProperty<T> : INotifyPropertyChanged, IDataErrorIn
 
         OnPropertyChanged(EnsureValueChangedEventArgs());
         OnPropertyValueChanged(new PropertyValueChangedEventArgs<T>(propertyName, oldValue, newValue));
+        observers.ForEach(observer => observer.OnNext(newValue));
     }
 
     /// <summary>
@@ -408,6 +411,21 @@ public abstract class BindableProperty<T> : INotifyPropertyChanged, IDataErrorIn
     protected virtual IEnumerable GetErrors(string? propertyName) => validationErrors;
 
     /// <summary>
+    /// Notifies the provider that an observer is to receive notifications.
+    /// </summary>
+    /// <param name="observer">The object that is to receive notifications.</param>
+    /// <returns>
+    /// A reference to an interface that allows observers to stop receiving notifications
+    /// before the provider has finished sending them.
+    /// </returns>
+    protected virtual IDisposable Subscribe(IObserver<T> observer)
+    {
+        if (!observers.Contains(observer)) observers.Add(observer);
+
+        return new Unsubscriber(observers, observer);
+    }
+
+    /// <summary>
     /// Raises the <see cref="PropertyChanged"/> event with the specified event data.
     /// </summary>
     /// <param name="e">The event data.</param>
@@ -457,6 +475,7 @@ public abstract class BindableProperty<T> : INotifyPropertyChanged, IDataErrorIn
     string IDataErrorInfo.Error => Error;
     string IDataErrorInfo.this[string columnName] => this[columnName];
     IEnumerable INotifyDataErrorInfo.GetErrors(string? propertyName) => GetErrors(propertyName);
+    IDisposable IObservable<T>.Subscribe(IObserver<T> observer) => Subscribe(observer);
 
     /// <summary>
     /// Represents a state of a validation for the property value.
@@ -546,6 +565,11 @@ public abstract class BindableProperty<T> : INotifyPropertyChanged, IDataErrorIn
         /// Removes <see cref="PropertyChangedHandler"/> from the binding source.
         /// </summary>
         public void RemoveHandler() => Source.PropertyChanged -= PropertyChangedHandler;
+    }
+
+    private class Unsubscriber(List<IObserver<T>> observers, IObserver<T> observer) : IDisposable
+    {
+        public void Dispose() => observers.Remove(observer);
     }
 }
 

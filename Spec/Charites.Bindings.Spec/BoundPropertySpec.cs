@@ -12,6 +12,7 @@ namespace Charites.Windows.Mvc.Bindings;
     typeof(BoundPropertySpec_Binding),
     typeof(BoundPropertySpec_ValueChangeHandling),
     typeof(BoundPropertySpec_Validation),
-    typeof(BoundPropertySpec_DelayValueChange)
+    typeof(BoundPropertySpec_DelayValueChange),
+    typeof(BoundPropertySpec_Subscribe)
 )]
 public class BoundPropertySpec;
