@@ -1,5 +1,15 @@
 # Release note
 
+## v4.0.0
+
+### Add
+
+- Add the implementation of the IObservable interface to the BindableProperty class.
+
+### Changes
+
+- Update the target framework version to .NET 10.0.
+
 ## v3.0.0
 
 ### Changes

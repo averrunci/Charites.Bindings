@@ -8,12 +8,12 @@
     <BaseOutputPath>..\..\Binary\</BaseOutputPath>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <Version>3.0.0</Version>
+    <Version>4.0.0</Version>
     <Authors>averrunci</Authors>
-    <Copyright>Copyright (C) 2022-2023 Fievus</Copyright>
+    <Copyright>Copyright (C) 2022-2026 Fievus</Copyright>
     <NeutralLanguage>en-US</NeutralLanguage>
-    <AssemblyVersion>3.0.0</AssemblyVersion>
-    <FileVersion>3.0.0</FileVersion>
+    <AssemblyVersion>4.0.0</AssemblyVersion>
+    <FileVersion>4.0.0</FileVersion>
     <PackageProjectUrl>https://github.com/averrunci/Charites.Bindings</PackageProjectUrl>
     <PackageTags>charites binding</PackageTags>
     <Description>The class library that contains properties for data binding.</Description>
